@@ -2,6 +2,7 @@ const express = require('express');
 const User = require('../models/user');
 const authRouter = express.Router();
 const bcrypt = require("bcrypt");
+const userAuth = require("../middlewares/auth");
 
 authRouter.post("/signup", async (req, res) => {
 
@@ -51,5 +52,18 @@ authRouter.post("/login", async (req, res) => {
 	}
 });
 
+
+authRouter.post("/logout", userAuth, (req, res) => {
+    try {
+        if (!req.user) {
+            return res.status(401).json({ message: "Unauthorized" });
+        }
+        res.clearCookie("token");
+        res.status(200).json({ message: "Logout successful" });
+    } catch (err) {
+        console.error("Error during logout:", err);
+        res.status(500).json({ message: "Internal server error" });
+    }
+});
 
 module.exports = authRouter;
