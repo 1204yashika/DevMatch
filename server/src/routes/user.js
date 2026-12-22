@@ -11,7 +11,7 @@ userRouter.get("/user/requests/received", userAuth, async (req, res)=>{
         const connectionRequest = await ConnectionRequest.find({
             toUserId: loggedInUser._id,
             status: "interested"
-        }).populate("fromUserId", ["firstName, lastName, photoUrl, age, gender"]);
+        }).populate("fromUserId", "firstName lastName photoUrl age gender about skills");
 
         res.status(200).json({
             message: "data is fetched!",
@@ -26,7 +26,7 @@ userRouter.get("/user/requests/received", userAuth, async (req, res)=>{
 userRouter.get("/user/connections", userAuth, async (req, res)=>{
     try{
         const loggedInUser = req.user;
-        const USER_SAFE_DATA = "firstName lastName photoUrl age gender";
+        const USER_SAFE_DATA = "firstName lastName photoUrl age gender about skills";
 
         const connectionRequest = await ConnectionRequest.find({
             $or: [
@@ -58,7 +58,7 @@ userRouter.get("/user/connections", userAuth, async (req, res)=>{
 userRouter.get("/feed", userAuth, async (req, res)=>{
     try{
         const loggedInUser = req.user;
-        const USER_SAFE_DATA = "firstName lastName photoUrl age gender";
+        const USER_SAFE_DATA = "firstName lastName photoUrl age gender about skills";
 
         // pagination: /feed?page=1&limit=10
         const page = parseInt(req.query.page) || 1;

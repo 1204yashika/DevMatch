@@ -33,12 +33,12 @@ authRouter.post("/login", async (req, res) => {
         const { emailId, password } = req.body;
 		const user = await User.findOne({ emailId });
 		if (!user) {
-			return res.status(404).json({ message: "User not found" });
+			return res.status(404).json("User not found");
 		}
 
 		const isMatch = await user.validatePassword(password);
 		if (!isMatch) {
-			res.status(401).send({ message: "Invalid credentials" });
+			res.status(401).send("Invalid credentials");
 		}
 
 		const token = await user.getJWTToken();
@@ -48,7 +48,7 @@ authRouter.post("/login", async (req, res) => {
 		res.status(200).json({ message: "Login successful", user });
 	} catch (err) {
 		console.error("Error during login:", err);
-		res.status(500).json({ message: "Internal server error" });
+		res.status(500).send("Internal server error");
 	}
 });
 

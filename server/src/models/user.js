@@ -45,6 +45,7 @@ const userSchema = new mongoose.Schema({
     },
     photoUrl: {
         type: String,
+        default: "https://cdn-icons-png.flaticon.com/512/6997/6997662.png?utm_source=chatgpt.com",
         validate(value){
             if(!validator.isURL(value)){
                 throw new Error("Not a valid URL");
