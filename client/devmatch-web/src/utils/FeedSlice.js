@@ -8,11 +8,12 @@ const FeedSlice = createSlice({
             return action.payload;
         },
         removeFeed: (state, action)=>{
-            return null;
+            const newFeed = state.filter(user => user._id !== action.payload);
+            return newFeed;
         }
     }
 })
 
 export default FeedSlice.reducer;
 
-export const {addFeed} = FeedSlice.actions;
+export const {addFeed, removeFeed} = FeedSlice.actions;

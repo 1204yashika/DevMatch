@@ -3,7 +3,7 @@ import React from 'react'
 import { useState } from 'react'
 import { useDispatch } from 'react-redux';
 import { addUser } from '../utils/userSlice';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { BASE_URL } from '../utils/constants';
 
 const Login = () => {
@@ -48,8 +48,8 @@ const Login = () => {
                     </fieldset>
 
                     <fieldset className="fieldset">
-                        <legend className="fieldset-legend">password</legend>
-                        <input type="text" className="input" placeholder="Type here" onChange={(e)=>setPassword(e.target.value)} value={password}/>
+                        <legend className="fieldset-legend">Password</legend>
+                        <input type="password" className="input" placeholder="Type here" onChange={(e)=>setPassword(e.target.value)} value={password}/>
                     </fieldset>
                 </div>
 
@@ -58,6 +58,10 @@ const Login = () => {
                 <div className="mt-6">
                 <button className="btn btn-primary btn-block" onClick={handleLogin}>Login</button>
                 </div>
+
+                <p className="text-sm text-center mt-4">
+                    New to DevMatch? <Link to="/signup" className="link link-primary">Create an account</Link>
+                </p>
             </div>
         </div>
     </div>

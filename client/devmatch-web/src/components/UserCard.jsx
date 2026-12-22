@@ -1,5 +1,20 @@
+import axios from "axios";
+import { BASE_URL } from "../utils/constants";
+import { useDispatch } from "react-redux";
+import { removeFeed } from "../utils/FeedSlice";
+
 const UserCard = ({ user, isPreview = false, className = "" }) => {
-  const { firstName, lastName, photoUrl, age, gender, about, skills = [] } = user;
+  const { _id, firstName, lastName, photoUrl, age, gender, about, skills = [] } = user;
+  const dispatch = useDispatch();
+  const handleSendRequest = async (status, userId)=>{
+    try{
+        await axios.post(BASE_URL+"/request/send/"+status+"/"+userId,{},{withCredentials: true});
+        dispatch(removeFeed(userId));
+    }
+    catch(err){
+        console.error(err);
+    }
+  }
   return (
     <div className={`card bg-base-300 w-96 shadow-lg ${className}`}>
         <figure className="relative">
@@ -23,8 +38,8 @@ const UserCard = ({ user, isPreview = false, className = "" }) => {
             )}
 
             <div className="card-actions justify-between mt-auto pt-6">
-            <button className="btn btn-primary">Ignore</button>
-            <button className="btn btn-secondary">Interested</button>
+            <button className="btn btn-primary" disabled={isPreview} onClick={()=>handleSendRequest("ignored", _id)}>Ignore</button>
+            <button className="btn btn-secondary" disabled={isPreview} onClick={()=>handleSendRequest("interested", _id)}>Interested</button>
             </div>
         </div>
     </div>

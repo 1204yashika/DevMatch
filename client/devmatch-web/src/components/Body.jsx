@@ -1,6 +1,6 @@
 import React from 'react'
 import Navbar from './Navbar'
-import { Outlet, useNavigate } from 'react-router-dom'
+import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import Footer from './Footer'
 import axios from 'axios'
 import { BASE_URL } from '../utils/constants'
@@ -11,6 +11,7 @@ import { useEffect } from 'react'
 const Body = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const location = useLocation();
   const user = useSelector(store=>store.user);
   const fetchUser = async ()=>{
     try{
@@ -21,7 +22,8 @@ const Body = () => {
       dispatch(addUser(res.data))
     }
     catch(err){
-      if(err.status == 401){
+      const onAuthPage = ["/login", "/signup"].includes(location.pathname);
+      if(err.status == 401 && !onAuthPage){
         navigate("/login");
       }
       console.log("ERROR: "+err.message);
